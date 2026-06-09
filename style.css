@@ -1,0 +1,899 @@
+/*************** Reset ****************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: inter, sans-serif;
+  background: #ebdfcc;
+  color: #3e2b24;
+}
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+section {
+  padding: 3rem 5vw;
+}
+html,
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+/*************** font-face inter ****************/
+@font-face {
+  font-family: "Inter";
+  src:
+    url("Inter-Italic.woff2") format("woff2"),
+    url("Inter-Italic.woff") format("woff");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src:
+    url("Inter-Regular.woff2") format("woff2"),
+    url("Inter-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+/*************** font-face Gasoek One ****************/
+@font-face {
+  font-family: "Gasoek One";
+  src:
+    url("GasoekOne-Regular.woff2") format("woff2"),
+    url("GasoekOne-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gasoek One";
+  src:
+    url("GasoekOne-Regular_1.woff2") format("woff2"),
+    url("GasoekOne-Regular_1.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+/*************** fonts applied ****************/
+h1 {
+  font-family: "Gasoek One";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 48px;
+}
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+h2,
+h3 {
+  font-family: "Gasoek One";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 35px;
+  line-height: 35px;
+}
+a {
+  font-family: "inter", sans-serif;
+  font-weight: bold;
+  font-style: normal;
+}
+p {
+  font-family: "inter", sans-serif;
+  font-weight: normal;
+  font-style: normal;
+}
+span {
+  font-family: "inter", sans-serif;
+  font-weight: bold;
+  font-style: normal;
+}
+.card {
+  font-family: "Gasoek One";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 35px;
+  line-height: 35px;
+}
+h4,
+h5,
+h6 {
+  font-family: "inter", sans-serif;
+  font-weight: bold;
+  font-style: normal;
+}
+/*************** hero ****************/
+.hero {
+  min-height: 100vh;
+  background-image: url(backgroundimg.webp);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+}
+/*************** hero content ****************/
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5vw;
+}
+.hero h1 {
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.85;
+  padding-left: 3rem;
+}
+/*************** navbar ****************/
+/* =========================
+   BASE NAV
+========================= */
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 5vw;
+}
+
+.navbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.portfolio-text {
+  font-size: 30px;
+}
+
+/* =========================
+   DESKTOP NAV
+========================= */
+
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #3e2b24;
+}
+
+/* list reset */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   DROPDOWN (DESKTOP ONLY)
+========================= */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown .content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  flex-direction: column;
+  background: #b1245a;
+  padding: 0.5rem;
+  min-width: 150px;
+}
+
+.dropdown:hover .content {
+  display: flex;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn-primary {
+  background: #b1245a;
+  color: white;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+/* =========================
+   BURGER
+========================= */
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #3e2b24;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+  /* BURGER */
+  .burger {
+    display: block;
+    z-index: 2000;
+  }
+
+  /* MAIN MENU */
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: #3e2b24;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+
+    padding: 2rem 0;
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  /* LINKS */
+  .nav-menu a {
+    color: #ebdfcc;
+    font-size: 1.2rem;
+  }
+
+  /* DROPDOWN (PROJECTS) */
+  .dropdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dropdown .content {
+    display: flex;
+    position: static;
+    flex-direction: column;
+    background: none;
+    padding: 0;
+    gap: 0.5rem;
+  }
+
+  .dropdown .content a {
+    color: #d3cc97;
+  }
+
+  /* STACKED LINKS */
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+  }
+
+  /* BUTTON */
+  .btn-primary {
+    background: #b1245a;
+    color: #ebdfcc;
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+  }
+}
+
+/* =========================
+     BUTTON
+  ========================= */
+.btn-primary {
+  background: #b1245a;
+  color: #ebdfcc;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+}
+
+/*************** buttons ****************/
+.btn-primary {
+  background: #b1245a;
+  color: #ebdfcc;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+}
+.btn-secondary {
+  border: 1px solid #3e2b24;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-left: 3rem;
+}
+/*************** featured project section ****************/
+.featured-project {
+  background: #d3cc97;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 2rem;
+  justify-content: center;
+}
+/*************** left column ****************/
+.featured-info {
+  grid-column: 1;
+}
+/*************** right gallery ****************/
+.featured-gallery {
+  grid-column: 2/5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+/*************** placeholder imgs ****************/
+.placeholder {
+  border-radius: 1rem;
+  aspect-ratio: 3/4;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+.placeholder img {
+  border-radius: 1rem;
+}
+/*************** project grid ****************/
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+/*************** keyword strip ****************/
+.keywords {
+  background: #d3cc97;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.5rem;
+}
+.keywords span {
+  color: #b1245a;
+  font-weight: 700;
+  font-size: 2rem;
+}
+/*************** about section ****************/
+.about {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 4rem;
+}
+.about-image {
+  background: #d9d9d9;
+  aspect-ratio: 1/1;
+  border-radius: 1rem;
+}
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 7.5rem;
+  padding-top: 4rem;
+  background-color: #d3cc97;
+  align-items: center;
+}
+.about-text h2,
+.education h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+.about-text p {
+  max-width: 30ch;
+  line-height: 1.5;
+}
+.portrait {
+  align-self: start;
+}
+.portrait img {
+  border-radius: 1rem;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.education ul {
+  list-style: none;
+}
+.education li {
+  margin-bottom: 1.5rem;
+  text-align: right;
+}
+.skills {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.section-heading h2 {
+  font-size: 4rem;
+}
+.skill-list {
+  max-width: 600px;
+}
+.skill {
+  margin-bottom: 2rem;
+}
+.skill span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.bar {
+  height: 18px;
+  border: 1px solid #3e2b24;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  background: #b1245a;
+  border-radius: 999px;
+}
+.skillsh {
+  padding-bottom: 1rem;
+  font-size: 40px;
+}
+/*************** modal ****************/
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: 45%;
+}
+.modal-content {
+  background-color: #d3cc97;
+  color: #3e2b24;
+  width: 500px;
+  max-width: 90vw;
+  padding: 2rem;
+  border-radius: 1rem;
+  margin-left: 140px;
+}
+.close-btn {
+  position: left;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #3e2b24;
+}
+.skill-title {
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #3e2b24;
+  margin-bottom: 0.5rem;
+  font-family: "Gasoek One";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 15px;
+}
+.skill-title:hover {
+  color: #b1245a;
+}
+.learn {
+  font-weight: 400;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+/*************** project section ****************/
+.project-section {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 4rem;
+  align-items: start;
+  padding: 5rem 4rem;
+  background-color: #d3cc97;
+}
+.reverse {
+  grid-template-columns: 1fr 300px;
+  background-color: #ebdfcc;
+}
+.project-section h2 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+.project-section p {
+  max-width: 70ch;
+  line-height: 1.6;
+}
+.project-button {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+  background-color: #d3cc97;
+}
+.website-btn {
+  border: 2px solid #3e2b24;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+  background-color: #d3cc97;
+}
+.website-btn:hover {
+  color: #b1245a;
+  border: 2px solid #b1245a;
+}
+/*************** footer ****************/
+footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 2rem 5vw;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+}
+.footer-link {
+  padding: 1rem;
+}
+.footer-link:hover {
+  color: #b1245a;
+}
+@media (max-width: 768px) {
+  footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+  }
+  footer h4 {
+    margin-bottom: 1rem;
+  }
+  footer div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .footer-link {
+    padding: 0.5rem 1rem;
+  }
+}
+/*************** other classes ****************/
+.pinktext {
+  color: #b1245a;
+}
+.placement {
+  justify-items: right;
+}
+.project-text {
+  margin-top: 1rem;
+}
+.project-text:hover {
+  color: #b1245a;
+}
+.chimaera1 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.tagline {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.aboutme {
+  padding-top: 6rem;
+  padding-left: 3rem;
+  font-size: 38px;
+}
+
+.freya {
+  padding-left: 3rem;
+  padding-top: 1rem;
+}
+.headline {
+  font-family: "Gasoek One";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 40px;
+  line-height: 40px;
+}
+h5 {
+  padding-right: 3rem;
+  padding-left: 3rem;
+}
+.line-height {
+  line-height: 3.5rem;
+}
+.undertext {
+  padding-top: 1rem;
+}
+.img2 {
+  border-radius: 1rem;
+}
+li {
+  list-style: none;
+}
+.list1 {
+  justify-content: center;
+}
+/*************** dropdown menu ****************/
+.dropdown {
+  display: inline;
+  border-radius: 1rem;
+}
+.dropdown a {
+  display: block;
+  color: #3e2b24;
+  text-decoration: none;
+  justify-content: center;
+}
+.dropdown .content {
+  display: none;
+  position: absolute;
+  background-color: #d3cc97;
+  min-width: none;
+  box-shadow: 1px 1px 4px #3e2b24;
+}
+.dropdown:hover .content {
+  display: block;
+}
+.dropdown a:hover {
+  background-color: #b8b178;
+}
+/*************** animation ****************/
+.carousel {
+  display: flex;
+  overflow-x: auto;
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+.group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  animation: spin 15s infinite linear;
+}
+.card {
+  flex: 0 0 5em;
+  height: 5em;
+  padding: 1em;
+  font-size: 3rem;
+  font-weight: 400;
+  color: #b1245a;
+  border-radius: 0.2em;
+  text-align: center;
+  align-content: center;
+  padding-right: 1em;
+}
+@keyframes spin {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: -100%;
+  }
+}
+/*************** mobile — max 768px ****************/
+@media (max-width: 768px) {
+  /* FIX: show burger on mobile */
+  .burger {
+    display: block;
+  }
+  /* hide nav items by default on mobile */
+  .navbar ul,
+  .dropdown,
+  .navbar .btn-primary {
+    display: none;
+  }
+  /* show them when navbar has .active class */
+  .navbar.active ul,
+  .navbar.active .dropdown,
+  .navbar.active .btn-primary {
+    display: flex;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .navbar ul {
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+  }
+  .navbar li {
+    list-style: none;
+  }
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+  /* full-screen nav overlay */
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    background: #3e2b24;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    z-index: 100;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .nav-links a {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .hero-buttons {
+    flex-direction: column;
+  }
+  .hero-buttons a {
+    width: 100%;
+    text-align: center;
+  }
+  .featured-project {
+    grid-template-columns: 1fr;
+  }
+  .featured-gallery {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .about {
+    grid-template-columns: 1fr;
+  }
+  .about-image,
+  .about-content {
+    width: 100%;
+  }
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+  .education li {
+    text-align: left;
+  }
+  .project-section,
+  .project-section.reverse {
+    grid-template-columns: 1fr;
+  }
+  .project-section h2 {
+    font-size: 3rem;
+  }
+  footer {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  h1 {
+    font-size: 3rem;
+  }
+}
+/*************** about page mobile ****************/
+@media (max-width: 768px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 5vw;
+    text-align: center;
+  }
+  .portrait img {
+    aspect-ratio: 1/1;
+    max-width: 250px;
+    margin: 0 auto;
+  }
+  .education li {
+    text-align: center;
+  }
+  .education ul {
+    padding: 0;
+  }
+  .about-text p,
+  .education p {
+    margin: 0 auto;
+    max-width: 60ch;
+  }
+  .skill-list {
+    max-width: 100%;
+  }
+  .modal {
+    padding-left: 0;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .modal-content {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 1rem 1rem 0 0;
+  }
+  .aboutme h1 {
+    font-size: clamp(3rem, 10vw, 6rem);
+    padding-top: 4rem;
+    padding-left: 1.5rem;
+    section {
+      padding: 2rem 5vw;
+    }
+  }
+}
+/*************** project 2 page mobile ****************/
+@media (max-width: 768px) {
+  /* hero content padding so it clears the navbar */
+  .hero-content {
+    padding-top: 4rem;
+  }
+  /* stack project sections into a single column */
+  .project-section {
+    grid-template-columns: 1fr;
+    padding: 2rem 5vw;
+    gap: 1.5rem;
+  }
+  /* reverse sections should also stack, image goes below text */
+  .project-section.reverse {
+    grid-template-columns: 1fr;
+  }
+  /* make sure image always comes first visually */
+  .image-left,
+  .image-right {
+    order: -1;
+  }
+  /* keep aspect ratio but don't let it go full height */
+  .project-section .placeholder {
+    aspect-ratio: 4/3;
+  }
+  /* headings a bit smaller */
+  .project-section h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  /* view website button full width */
+  .project-button {
+    padding: 2rem 5vw;
+  }
+  .website-btn {
+    font-size: 1.2rem;
+    width: 100%;
+    text-align: center;
+    display: block;
+  }
+}
